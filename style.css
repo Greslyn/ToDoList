@@ -1,0 +1,12 @@
+ /* Estilo  */
+        body {
+            background: linear-gradient(135deg, #a1c4fd 0%, #ffecd2 100%);
+        }
+
+        .task-item {
+            transition: all 0.3s ease;
+        }
+        .task-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }

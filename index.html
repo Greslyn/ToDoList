@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans antialiased text-slate-800 min-h-screen flex items-center justify-center p-4">
+
+    <div id="app" class="w-full max-w-2xl mx-auto bg-white/70 backdrop-blur-xl rounded-2xl shadow-xl p-6 md:p-8 border border-white/30">
+
+        <!-- Título y encabezado -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-700">Mis Tareas</h1>
+            <p class="text-slate-500 mt-2">Organiza tu día de forma sencilla</p>
+        </header>
+
+        <!-- Formulario para agregar nuevas tareas -->
+        <form @submit.prevent="addTask" class="flex flex-col sm:flex-row items-center gap-3 mb-8">
+            <input 
+                v-model="newTaskText"
+                type="text" 
+                placeholder="¿Qué necesitas hacer hoy?"
+                class="w-full px-4 py-3 bg-white/80 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-200"
+            >
+            <button 
+                type="submit"
+                class="w-full sm:w-auto bg-amber-400 text-amber-900 font-semibold px-6 py-3 rounded-lg hover:bg-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition duration-200 shadow-md"
+            >
+                Agregar
+            </button>
+        </form>
+
+        <!-- Lista de tareas -->
+        <div v-if="tasks.length === 0" class="text-center text-slate-500 py-6">
+            <p>¡No tienes tareas pendientes!</p>
+        </div>
+        <ul v-else class="space-y-3">
+            <!-- v-for itera sobre el array de tareas -->
+            <li 
+                v-for="task in tasks" 
+                :key="task.id"
+                class="task-item flex items-center justify-between bg-white/60 p-4 rounded-lg border border-white/30"
+            >
+                <div class="flex items-center gap-4">
+                    <!-- Checkbox para marcar la tarea como completada -->
+                    <input 
+                        type="checkbox" 
+                        v-model="task.completed"
+                        class="h-6 w-6 rounded border-gray-300 text-sky-500 focus:ring-sky-500 cursor-pointer"
+                    >
+                    <!-- El texto de la tarea -->
+                    <span 
+                        :class="{ 'line-through text-slate-400': task.completed }"
+                        class="text-lg transition duration-300"
+                    >
+                        {{ task.text }}
+                    </span>
+                </div>
+                
+                <!-- Botón para eliminar la tarea -->
+                <button @click="deleteTask(task.id)" class="text-gray-400 hover:text-red-500 transition duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </button>
+            </li>
+        </ul>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
