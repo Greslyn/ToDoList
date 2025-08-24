@@ -39,7 +39,6 @@
             <p>¡No tienes tareas pendientes!</p>
         </div>
         <ul v-else class="space-y-3">
-            <!-- v-for itera sobre el array de tareas -->
             <li 
                 v-for="task in tasks" 
                 :key="task.id"
